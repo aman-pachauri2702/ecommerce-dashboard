@@ -40,7 +40,7 @@ const UpdateProductModal = ({ selectedProduct }) => {
     }
   }, [selectedProduct]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const data = {
@@ -51,7 +51,8 @@ const UpdateProductModal = ({ selectedProduct }) => {
       stock: formData.stock,
     };
 
-    dispatch(updateProduct(data, selectedProduct.id));
+    await dispatch(updateProduct({ data, id: selectedProduct.id }));
+dispatch(toggleUpdateProductModal());
   };
 
   return (
